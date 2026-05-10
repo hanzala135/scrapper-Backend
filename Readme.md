@@ -129,7 +129,7 @@ Base URL:
 
 ```
 
-[http://localhost:5000/api](http://localhost:5000/api)
+[http://localhost:5000/api]
 
 ```
 
@@ -145,7 +145,7 @@ Base URL:
 
 ```
 
-[http://localhost:5000/api/health](http://localhost:5000/api/health)
+[http://localhost:5000/api/health]
 
 ````
 
