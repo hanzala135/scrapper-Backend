@@ -1,4 +1,3 @@
-// src/config/db.js
 'use strict';
 
 const mongoose = require('mongoose');

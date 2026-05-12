@@ -54,7 +54,7 @@ const createClient = (
   const client =
     got.extend(opts);
 
-  // Safe GET
+
   client.safeGet = (
     url,
     options = {},
@@ -70,7 +70,7 @@ const createClient = (
     });
   };
 
-  // Safe POST
+ 
   client.safePost = (
     url,
     options = {},
