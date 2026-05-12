@@ -197,7 +197,7 @@ const scrapeHounslowBuilding = async ({ fromDate, toDate }) => {
       console.log(`❌ Error (${app.applicationId}):`, err.message);
     }
   }
-
+   console.log(`✅ Hounslow → scraped ${results.length} record(s)`);
   return results;
 };
 
