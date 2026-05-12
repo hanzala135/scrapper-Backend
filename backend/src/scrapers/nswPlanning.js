@@ -6,9 +6,7 @@ const { NSW } = require("../config");
 
 const SEARCH_URL = `${NSW.API_BASE}/DAApplicationTracker`;
 
-// ───────────────────────────────────────────────
-// Mapper
-// ───────────────────────────────────────────────
+
 
 const mapFeature = (feature) => {
   const p = feature?.properties || {};
@@ -26,9 +24,7 @@ const mapFeature = (feature) => {
   };
 };
 
-// ───────────────────────────────────────────────
-// SCRAPER (DIRECT GOT VERSION)
-// ───────────────────────────────────────────────
+
 
 const scrapeNSWPlanning = async (onLog) => {
   const log = (msg) => {
