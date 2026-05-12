@@ -1,9 +1,9 @@
-// src/models/ScrapeRun.js
+
 'use strict';
 
 const mongoose = require('mongoose');
 
-// ─── Sub-schemas ─────────────────────────────────────────────────────────────
+
 
 const CoordinatesSchema = new mongoose.Schema({
   longitude: Number,
@@ -42,7 +42,7 @@ const ScrapeRunSchema = new mongoose.Schema(
     },
     startedAt:   { type: Date, default: Date.now },
     completedAt: { type: Date },
-    duration:    { type: Number },           // milliseconds
+    duration:    { type: Number },         
     recordCount: { type: Number, default: 0 },
     error:       { type: String, default: '' },
 
@@ -57,7 +57,6 @@ const ScrapeRunSchema = new mongoose.Schema(
   }
 );
 
-// ─── Virtual: label ───────────────────────────────────────────────────────────
 ScrapeRunSchema.virtual('label').get(function () {
   const map = { nsw: 'NSW Planning', hounslow: 'Hounslow BC', all: 'All Tasks' };
   return map[this.task] ?? this.task;
