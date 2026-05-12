@@ -97,8 +97,16 @@ http://localhost:5000
 ```
 
 ---
+# 5. Create .env file
 
-# 5. API Endpoints
+Create a .env file in the root directory and add the following:
+
+PORT=5000
+
+MONGO_URI=your_mongodb_connection_string
+
+PROXY=http://username:password@host:port
+# 6. API Endpoints
 
 ---
 
@@ -417,7 +425,7 @@ curl -X DELETE http://localhost:5000/api/history
 
 
 
-# 7. Scraper Workflow
+# 8. Scraper Workflow
 
 ---
 
@@ -459,7 +467,7 @@ __VIEWSTATEGENERATOR
 
 ---
 
-# 8. Configuration
+# 9. Configuration
 
 Scraper configuration values are located in:
 
@@ -490,7 +498,7 @@ module.exports = {
 
 ---
 
-# 9. Adding a New Scraper
+# 10. Adding a New Scraper
 
 Steps to add another council scraper:
 
@@ -532,7 +540,7 @@ router.get("/scrape/newcouncil", async (req, res) => {
 
 ---
 
-# 10. Common Errors
+# 11. Common Errors
 
 ---
 
@@ -565,7 +573,7 @@ Possible reasons:
 
 ---
 
-# 11. License
+# 12. License
 
 This project is for **educational and development purposes**.
 
