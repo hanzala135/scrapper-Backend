@@ -6,8 +6,6 @@ const { CookieJar } = require("tough-cookie");
 const { HttpsProxyAgent } = require("hpagent");
 const proj4 = require("proj4");
 
-
-
 const BASE = "https://planningandbuilding.hounslow.gov.uk";
 
 const SEARCH_PAGE =
@@ -24,7 +22,6 @@ const OVERVIEW_PAGE =
 
 const PROXY = process.env.PROXY || "";
 
-
 const cookieJar = new CookieJar();
 
 const client = got.extend({
@@ -36,8 +33,6 @@ const client = got.extend({
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36",
   },
 });
-
-
 
 const osgb36 =
   "+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +datum=OSGB36 +units=m +no_defs";
@@ -53,13 +48,9 @@ const convertToLatLng = (easting, northing) => {
   return { lat, lng };
 };
 
-
-
 const getSearchPage = async () => {
   await client.get(SEARCH_PAGE);
 };
-
-
 
 const searchApplications = async (fromDate, toDate) => {
   const res = await client.post(SEARCH_RESULTS, {
@@ -76,8 +67,6 @@ const searchApplications = async (fromDate, toDate) => {
   return res.body;
 };
 
-
-
 const parseApplications = (html) => {
   const $ = cheerio.load(html);
 
@@ -91,7 +80,7 @@ const parseApplications = (html) => {
 
     // 🔥 FIX 1: correct HTML address extraction
     const htmlAddress = $(
-      `a[href*="applicationNumber=${encodeURIComponent(appId)}"]`
+      `a[href*="applicationNumber=${encodeURIComponent(appId)}"]`,
     )
       .closest(".row")
       .find(".SearchResultsToHighlight")
@@ -99,7 +88,6 @@ const parseApplications = (html) => {
       .text()
       .trim();
 
-  
     let address =
       item?.Address?.SingleLine ||
       item?.Address?.DisplayAddress ||
@@ -116,8 +104,6 @@ const parseApplications = (html) => {
     };
   });
 };
-
-
 
 const getCoordinatesFromGIS = async (applicationId, guid) => {
   try {
@@ -155,14 +141,18 @@ const getCoordinatesFromGIS = async (applicationId, guid) => {
   }
 };
 
-
 const scrapeHounslowBuilding = async ({ fromDate, toDate }) => {
   console.log("🚀 Running Hounslow Scraper...");
 
   await getSearchPage();
 
   const html = await searchApplications(fromDate, toDate);
-  const apps = parseApplications(html);
+  const apps = parseApplications(html).slice(0, 5);
+
+  if (!apps.length) {
+    console.log("⚠️ No applications found");
+    return [];
+  }
 
   if (!apps.length) {
     console.log("⚠️ No applications found");
@@ -173,9 +163,8 @@ const scrapeHounslowBuilding = async ({ fromDate, toDate }) => {
 
   for (const app of apps) {
     try {
-     
       const match = html.match(
-        new RegExp(`${app.applicationId}.*?guid=([a-f0-9-]+)`)
+        new RegExp(`${app.applicationId}.*?guid=([a-f0-9-]+)`),
       );
 
       const guid = match?.[1];
@@ -203,18 +192,13 @@ const scrapeHounslowBuilding = async ({ fromDate, toDate }) => {
         coordinates: finalCoords,
       });
 
-
       await new Promise((r) => setTimeout(r, 700));
     } catch (err) {
       console.log(`❌ Error (${app.applicationId}):`, err.message);
     }
   }
 
-  
-
   return results;
 };
-
-
 
 module.exports = { scrapeHounslowBuilding };
