@@ -8,17 +8,11 @@ const { scrapeHounslowBuilding } = require("../scrapers/hounslowBuilding");
 
 const router = express.Router();
 
-// ─────────────────────────────
-// SSE helper
-// ─────────────────────────────
 
 const send = (res, event, data) => {
   res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
 };
 
-// ─────────────────────────────
-// COMMON RUNNER
-// ─────────────────────────────
 
 const runScraper = async (req, res, task, scraperFn) => {
   const { fromDate, toDate } = req.body || {};
@@ -87,9 +81,7 @@ const runScraper = async (req, res, task, scraperFn) => {
   }
 };
 
-// ─────────────────────────────
-// NSW ROUTE
-// ─────────────────────────────
+
 
 router.get("/nsw", async (req, res) => {
   await runScraper(req, res, "nsw", async (log) => {
@@ -97,9 +89,7 @@ router.get("/nsw", async (req, res) => {
   });
 });
 
-// ─────────────────────────────
-// HOUNSLOW ROUTE
-// ─────────────────────────────
+
 
 router.post("/hounslow", async (req, res) => {
   await runScraper(req, res, "hounslow", async (log, { fromDate, toDate }) => {
@@ -107,9 +97,7 @@ router.post("/hounslow", async (req, res) => {
   });
 });
 
-// ─────────────────────────────
-// COMBINED ROUTE (OPTIONAL)
-// ─────────────────────────────
+
 
 router.post("/all", async (req, res) => {
   const { fromDate, toDate } = req.body || {};

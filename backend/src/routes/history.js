@@ -1,4 +1,4 @@
-// src/routes/history.js
+
 'use strict';
 
 const express   = require('express');
@@ -6,7 +6,7 @@ const ScrapeRun = require('../models/ScrapeRun');
 
 const router = express.Router();
 
-// GET /api/history — all runs, newest first
+// GET /api/history — all runs
 router.get('/', async (req, res) => {
   try {
     const runs = await ScrapeRun
@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/history/stats — aggregate stats for dashboard
+// GET /api/history/stats 
 router.get('/stats', async (req, res) => {
   try {
     const [total, byTask, totals] = await Promise.all([
@@ -49,7 +49,7 @@ router.get('/stats', async (req, res) => {
   }
 });
 
-// GET /api/history/:id — single run with full results
+// GET /api/history/:id 
 router.get('/:id', async (req, res) => {
   try {
     const run = await ScrapeRun.findById(req.params.id).lean();
@@ -60,7 +60,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/history/:id — delete one run
+// DELETE /api/history/:id 
 router.delete('/:id', async (req, res) => {
   try {
     const run = await ScrapeRun.findByIdAndDelete(req.params.id);
@@ -71,7 +71,7 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/history — delete all runs
+// DELETE /api/history 
 router.delete('/', async (req, res) => {
   try {
     await ScrapeRun.deleteMany({});
